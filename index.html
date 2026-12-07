@@ -1,10 +1,952 @@
-# Football-Trainer
-<iframe
-  src="https://bonoxs.com/"
-  title="Bonoxs"
-  width="100%"
-  height="700"
-  style="border: 1px solid #ccc; border-radius: 8px;"
-  loading="lazy"
-  referrerpolicy="strict-origin-when-cross-origin"
-></iframe>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FireStore | Recargas Oficiales Free Fire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #0b0c10;
+      --bg-card: #14161d;
+      --bg-card-hover: #1c1f29;
+      --bg-input: #0f1117;
+      --border-color: #262a36;
+      --accent: #facc15;
+      --accent-hover: #eab308;
+      --paypal-blue: #0070ba;
+      --paypal-dark: #003087;
+      --paypal-gold: #ffc439;
+      --paypal-gold-hover: #f4b400;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #22c55e;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* NAVBAR */
+    header {
+      background: rgba(11, 12, 16, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-badge {
+      background: #1e222d;
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      background: var(--success);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    /* HERO BANNER (usa freefire1.jpg de la raíz de GitHub) */
+    .hero {
+      position: relative;
+      height: 290px;
+      background: linear-gradient(to right, rgba(11, 12, 16, 0.95) 20%, rgba(11, 12, 16, 0.55) 65%, rgba(11, 12, 16, 0.9)),
+                  linear-gradient(to top, var(--bg-body) 5%, transparent 50%),
+                  url('./freefire1.jpg') center/cover no-repeat;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero-content {
+      max-width: 1240px;
+      margin: 0 auto;
+      height: 100%;
+      padding: 24px 20px;
+      display: flex;
+      align-items: flex-end;
+      gap: 22px;
+    }
+
+    /* Portada cuadrada/vertical (usa freefire.jpg) */
+    .game-cover {
+      width: 115px;
+      height: 150px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+      flex-shrink: 0;
+    }
+
+    .hero-info {
+      padding-bottom: 6px;
+    }
+
+    .breadcrumb {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .hero-info h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #e2e8f0;
+    }
+
+    /* MAIN LAYOUT */
+    .main-grid {
+      max-width: 1240px;
+      margin: 28px auto 60px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* STEP CARDS */
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #000;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-header h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* PLAYER ID INPUT */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .input-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .id-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .id-row input {
+      flex: 1;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 13px 16px;
+      color: var(--text-main);
+      font-size: 0.98rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .id-row input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-verify {
+      background: #1e222d;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-weight: 600;
+      padding: 0 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-verify:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .id-status {
+      font-size: 0.84rem;
+      min-height: 20px;
+      color: var(--text-muted);
+    }
+
+    /* TABS */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-input);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #000;
+    }
+
+    /* PACKS GRID */
+    .packs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .pack-card {
+      position: relative;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .pack-card:hover {
+      background: var(--bg-card-hover);
+      border-color: #475569;
+      transform: translateY(-2px);
+    }
+
+    .pack-card.selected {
+      border-color: var(--accent);
+      background: rgba(250, 204, 21, 0.06);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .badge-top {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #000;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .pack-amount {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .pack-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .pack-icon {
+      width: 58px;
+      height: 58px;
+      margin: 14px auto;
+      border-radius: 12px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, transparent 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .pack-price {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* PROMO BANNER (usa freefire2.jpg y freefire3.jpg) */
+    .promo-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .promo-box {
+      position: relative;
+      height: 150px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+    }
+
+    .promo-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      transition: transform 0.35s ease;
+    }
+
+    .promo-box:hover img {
+      transform: scale(1.05);
+    }
+
+    .promo-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 12, 16, 0.92) 10%, rgba(11, 12, 16, 0.2) 100%);
+      z-index: 2;
+    }
+
+    .promo-text {
+      position: relative;
+      z-index: 3;
+    }
+
+    .promo-text span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .promo-text h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    /* SIDEBAR SUMMARY */
+    .summary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      position: sticky;
+      top: 84px;
+    }
+
+    .summary-game {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 16px;
+    }
+
+    .summary-game img {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .summary-game h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .summary-game p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .cart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 24px 10px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      background: var(--bg-input);
+      border-radius: 10px;
+      border: 1px dashed var(--border-color);
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-input);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    .cart-item-info {
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .cart-item-price {
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .total-box {
+      border-top: 1px solid var(--border-color);
+      padding-top: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .total-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .total-amount {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    /* PAYPAL BUTTON (Sin redirección por el momento) */
+    .btn-paypal {
+      width: 100%;
+      background: var(--paypal-gold);
+      color: #111827;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 4px 14px rgba(255, 196, 57, 0.25);
+    }
+
+    .btn-paypal:hover {
+      background: var(--paypal-gold-hover);
+    }
+
+    .btn-paypal:active {
+      transform: scale(0.99);
+    }
+
+    .paypal-wordmark {
+      font-style: italic;
+      font-weight: 900;
+      font-size: 1.2rem;
+      letter-spacing: -0.5px;
+    }
+
+    .pp-pay { color: var(--paypal-dark); }
+    .pp-pal { color: var(--paypal-blue); }
+
+    .payment-method-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .payment-method-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .paypal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .guarantees {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 16px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* TOAST MESSAGE */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1e293b;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 999;
+      max-width: 340px;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 920px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .summary-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .packs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .promo-showcase {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        height: 240px;
+      }
+      .game-cover {
+        width: 88px;
+        height: 115px;
+      }
+      .hero-info h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">FIRE<span>STORE</span></a>
+      <div class="nav-badge">
+        <span class="dot-live"></span> Entrega automática 24/7
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="hero">
+    <div class="hero-content">
+      <img src="./freefire.jpg" alt="Free Fire Portada" class="game-cover" />
+      <div class="hero-info">
+        <div class="breadcrumb">Inicio &rsaquo; Juegos &rsaquo; Free Fire</div>
+        <h1>Free Fire — Recarga Directa</h1>
+        <div class="tags">
+          <span class="tag">⚡ Acreditación al instante</span>
+          <span class="tag">🌎 Región Global / LATAM</span>
+          <span class="tag">🔒 Solo necesitas tu ID</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-grid">
+    
+    <!-- COLUMNA IZQUIERDA -->
+    <div>
+      <!-- PASO 1: ID DE JUGADOR -->
+      <section class="step-card">
+        <div class="step-header">
+          <span class="step-num">1</span>
+          <h2>Tu ID de Jugador</h2>
+        </div>
+        <div class="input-group">
+          <label for="playerId">Ingresa tu ID de Free Fire</label>
+          <div class="id-row">
+            <input type="text" id="playerId" placeholder="Ej: 1234567890" maxlength="15" />
+            <button type="button" class="btn-verify" onclick="verificarID()">Validar ID</button>
+          </div>
+          <div id="idStatus" class="id-status">Encuentra tu ID en la esquina superior izquierda de tu perfil dentro del juego.</div>
+        </div>
+      </section>
+
+      <!-- PASO 2: ELEGIR PACK -->
+      <section class="step-card">
+        <div class="step-header">
+          <span class="step-num">2</span>
+          <h2>Elegí tu Pack</h2>
+        </div>
+
+        <div class="tabs">
+          <button type="button" class="tab-btn active" id="tab-diamantes" onclick="cambiarCategoria('diamantes')">DIAMANTES</button>
+          <button type="button" class="tab-btn" id="tab-pases" onclick="cambiarCategoria('pases')">MEMBRESÍAS Y PASES</button>
+        </div>
+
+        <div class="packs-grid" id="packsContainer"></div>
+      </section>
+
+      <!-- BANNER VISUAL CON LAS OTRAS IMÁGENES DEL REPO -->
+      <section class="promo-showcase">
+        <div class="promo-box">
+          <img src="./freefire2.jpg" alt="Evento Especial Free Fire" />
+          <div class="promo-text">
+            <span>Evento Activo</span>
+            <h3>Recarga acumulada con bonus</h3>
+          </div>
+        </div>
+        <div class="promo-box">
+          <img src="./freefire3.jpg" alt="Escuadra Free Fire" />
+          <div class="promo-text">
+            <span>Pase Booyah</span>
+            <h3>Desbloquea recompensas exclusivas</h3>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- COLUMNA DERECHA: RESUMEN DE PEDIDO -->
+    <aside class="summary-card">
+      <div class="summary-game">
+        <img src="./freefire.jpg" alt="Free Fire Icon" />
+        <div>
+          <h3>Free Fire</h3>
+          <p>RESUMEN DEL PEDIDO</p>
+        </div>
+      </div>
+
+      <div class="cart-list" id="cartContainer">
+        <div class="cart-empty">Selecciona uno o más packs para agregarlos a tu pedido.</div>
+      </div>
+
+      <div class="total-box">
+        <span class="total-label">TOTAL A PAGAR</span>
+        <span class="total-amount" id="totalAmount">$0.00 USD</span>
+      </div>
+
+      <!-- BOTÓN DE PAYPAL (Sin acción de redirección todavía) -->
+      <button type="button" class="btn-paypal" onclick="accionPayPal()">
+        <span>Pagar con</span>
+        <span class="paypal-wordmark"><span class="pp-pay">Pay</span><span class="pp-pal">Pal</span></span>
+      </button>
+
+      <div class="payment-method-box">
+        <div class="payment-method-title">Método de pago habilitado</div>
+        <div class="paypal-badge">
+          <span class="paypal-wordmark" style="font-size: 1rem;"><span class="pp-pay">Pay</span><span class="pp-pal">Pal</span></span>
+          <span style="font-weight: 500; font-size: 0.78rem; color: #475569;">Checkout Seguro</span>
+        </div>
+      </div>
+
+      <div class="guarantees">
+        <span>✓ Oficial</span>
+        <span>⚡ Al instante</span>
+        <span>🔒 Pago seguro</span>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- NOTIFICACIÓN FLOTANTE -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const productos = {
+      diamantes: [
+        { id: 'd100', nombre: '100 + 10 Diamantes', sub: 'Diamantes', precio: 1.20, icon: '💎', badge: '' },
+        { id: 'd310', nombre: '310 + 31 Diamantes', sub: 'Diamantes', precio: 3.50, icon: '💎', badge: '' },
+        { id: 'd520', nombre: '520 + 52 Diamantes', sub: 'Diamantes', precio: 5.80, icon: '💎', badge: 'Recomendado' },
+        { id: 'd1060', nombre: '1060 + 106 Diamantes', sub: 'Diamantes', precio: 11.50, icon: '💠', badge: '' },
+        { id: 'd2180', nombre: '2180 + 218 Diamantes', sub: 'Diamantes', precio: 22.90, icon: '💠', badge: 'Popular' },
+        { id: 'd5600', nombre: '5600 + 560 Diamantes', sub: 'Diamantes', precio: 54.00, icon: '👑', badge: 'Mejor Valor' }
+      ],
+      pases: [
+        { id: 'p_sem', nombre: 'Membresía Semanal', sub: '450 Diamantes totales', precio: 2.20, icon: '🎟️', badge: '' },
+        { id: 'p_men', nombre: 'Membresía Mensual', sub: '2600 Diamantes totales', precio: 10.90, icon: '🏆', badge: 'Recomendado' },
+        { id: 'p_boo', nombre: 'Tarjeta Pase Booyah', sub: 'Acceso Premium', precio: 4.50, icon: '🔥', badge: '' }
+      ]
+    };
+
+    let categoriaActual = 'diamantes';
+    let carrito = {};
+
+    function renderPacks() {
+      const container = document.getElementById('packsContainer');
+      const lista = productos[categoriaActual];
+
+      container.innerHTML = lista.map(item => {
+        const seleccionado = carrito[item.id] ? 'selected' : '';
+        const badgeHTML = item.badge ? `<span class="badge-top">${item.badge}</span>` : '';
+        return `
+          <div class="pack-card ${seleccionado}" onclick="agregarAlCarrito('${item.id}')">
+            ${badgeHTML}
+            <div>
+              <div class="pack-amount">${item.nombre}</div>
+              <div class="pack-sub">${item.sub}</div>
+            </div>
+            <div class="pack-icon">${item.icon}</div>
+            <div class="pack-price">$${item.precio.toFixed(2)} USD</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function cambiarCategoria(cat) {
+      categoriaActual = cat;
+      document.getElementById('tab-diamantes').classList.toggle('active', cat === 'diamantes');
+      document.getElementById('tab-pases').classList.toggle('active', cat === 'pases');
+      renderPacks();
+    }
+
+    function buscarProducto(id) {
+      return [...productos.diamantes, ...productos.pases].find(p => p.id === id);
+    }
+
+    function agregarAlCarrito(id) {
+      if (carrito[id]) {
+        carrito[id].cantidad += 1;
+      } else {
+        const prod = buscarProducto(id);
+        carrito[id] = { ...prod, cantidad: 1 };
+      }
+      renderPacks();
+      renderCarrito();
+    }
+
+    function cambiarCantidad(id, delta) {
+      if (!carrito[id]) return;
+      carrito[id].cantidad += delta;
+      if (carrito[id].cantidad <= 0) {
+        delete carrito[id];
+      }
+      renderPacks();
+      renderCarrito();
+    }
+
+    function renderCarrito() {
+      const container = document.getElementById('cartContainer');
+      const totalEl = document.getElementById('totalAmount');
+      const items = Object.values(carrito);
+
+      if (items.length === 0) {
+        container.innerHTML = `<div class="cart-empty">Selecciona uno o más packs para agregarlos a tu pedido.</div>`;
+        totalEl.textContent = '$0.00 USD';
+        return;
+      }
+
+      let total = 0;
+      container.innerHTML = items.map(item => {
+        const subtotal = item.precio * item.cantidad;
+        total += subtotal;
+        return `
+          <div class="cart-item">
+            <div>
+              <div class="cart-item-info">${item.nombre}</div>
+              <div class="cart-item-price">$${subtotal.toFixed(2)} USD</div>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="cambiarCantidad('${item.id}', -1)">-</button>
+              <span style="font-size:0.85rem; font-weight:700;">${item.cantidad}</span>
+              <button type="button" class="qty-btn" onclick="cambiarCantidad('${item.id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      totalEl.textContent = `$${total.toFixed(2)} USD`;
+    }
+
+    function verificarID() {
+      const idVal = document.getElementById('playerId').value.trim();
+      const status = document.getElementById('idStatus');
+      if (!/^\d{6,15}$/.test(idVal)) {
+        status.style.color = 'var(--danger)';
+        status.textContent = 'Ingresa un ID numérico válido (entre 6 y 15 dígitos).';
+        return;
+      }
+      status.style.color = 'var(--success)';
+      status.textContent = `✓ ID ${idVal} listo para recibir la recarga.`;
+    }
+
+    function mostrarToast(mensaje) {
+      const toast = document.getElementById('toast');
+      toast.textContent = mensaje;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    function accionPayPal() {
+      const idVal = document.getElementById('playerId').value.trim();
+      const items = Object.values(carrito);
+
+      if (!idVal) {
+        mostrarToast('⚠️ Primero ingresa tu ID de jugador en el Paso 1.');
+        document.getElementById('playerId').focus();
+        return;
+      }
+
+      if (items.length === 0) {
+        mostrarToast('⚠️ Selecciona al menos un pack de diamantes o pase.');
+        return;
+      }
+
+      // Botón en modo vista previa (no redirige todavía)
+      mostrarToast(`PayPal listo para el ID ${idVal}. (Redirección aún desactivada)`);
+    }
+
+    // Inicializar tienda
+    renderPacks();
+  </script>
+</body>
+</html>
