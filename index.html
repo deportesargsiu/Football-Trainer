@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FireStore | Recargas Oficiales Free Fire</title>
+  <title>Krono Store | Recargas Oficiales Free Fire</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,6 +16,8 @@
       --border-color: #262a36;
       --accent: #facc15;
       --accent-hover: #eab308;
+      --xmas-red: #ef4444;
+      --xmas-green: #22c55e;
       --paypal-blue: #0070ba;
       --paypal-dark: #003087;
       --paypal-gold: #ffc439;
@@ -42,7 +44,7 @@
 
     /* NAVBAR */
     header {
-      background: rgba(11, 12, 16, 0.9);
+      background: rgba(11, 12, 16, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-color);
       position: sticky;
@@ -75,6 +77,24 @@
       color: var(--accent);
     }
 
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .xmas-pill {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(34, 197, 94, 0.18));
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
     .nav-badge {
       background: #1e222d;
       border: 1px solid var(--border-color);
@@ -96,7 +116,24 @@
       box-shadow: 0 0 8px var(--success);
     }
 
-    /* HERO BANNER (usa freefire1.jpg de la raíz de GitHub) */
+    /* BANNER NAVIDEÑO LIMITADO */
+    .xmas-banner {
+      background: linear-gradient(90deg, #7f1d1d 0%, #14532d 50%, #7f1d1d 100%);
+      border-bottom: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 10px 20px;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #fef9c3;
+    }
+
+    .xmas-banner strong {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* HERO BANNER */
     .hero {
       position: relative;
       height: 290px;
@@ -116,7 +153,6 @@
       gap: 22px;
     }
 
-    /* Portada cuadrada/vertical (usa freefire.jpg) */
     .game-cover {
       width: 115px;
       height: 150px;
@@ -160,6 +196,13 @@
       color: #e2e8f0;
     }
 
+    .tag.xmas-tag {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: rgba(239, 68, 68, 0.55);
+      color: #fecaca;
+      font-weight: 600;
+    }
+
     /* MAIN LAYOUT */
     .main-grid {
       max-width: 1240px;
@@ -183,8 +226,16 @@
     .step-header {
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-bottom: 18px;
+    }
+
+    .step-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     .step-num {
@@ -206,6 +257,16 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.4px;
+    }
+
+    .xmas-mini-note {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     /* PLAYER ID INPUT */
@@ -297,7 +358,7 @@
     .packs-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      gap: 16px;
     }
 
     .pack-card {
@@ -305,7 +366,7 @@
       background: var(--bg-input);
       border: 1.5px solid var(--border-color);
       border-radius: 14px;
-      padding: 16px;
+      padding: 18px 14px 16px;
       cursor: pointer;
       transition: all 0.2s ease;
       display: flex;
@@ -320,61 +381,97 @@
       transform: translateY(-2px);
     }
 
+    .pack-card.xmas-pack {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.08) 0%, var(--bg-input) 55%);
+    }
+
+    .pack-card.xmas-pack:hover {
+      border-color: var(--accent);
+    }
+
     .pack-card.selected {
       border-color: var(--accent);
-      background: rgba(250, 204, 21, 0.06);
+      background: rgba(250, 204, 21, 0.08);
       box-shadow: 0 0 0 1px var(--accent);
     }
 
     .badge-top {
       position: absolute;
-      top: -10px;
+      top: -11px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--accent);
       color: #000;
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 800;
-      padding: 2px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
       text-transform: uppercase;
       white-space: nowrap;
+      letter-spacing: 0.2px;
+    }
+
+    .badge-top.xmas-badge {
+      background: linear-gradient(90deg, #dc2626, #facc15);
+      color: #0b0c10;
     }
 
     .pack-amount {
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 800;
-      margin-top: 4px;
+      margin-top: 6px;
     }
 
     .pack-sub {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+      margin-top: 2px;
+    }
+
+    .pack-bonus {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #4ade80;
+      margin-top: 4px;
     }
 
     .pack-icon {
-      width: 58px;
-      height: 58px;
-      margin: 14px auto;
+      width: 54px;
+      height: 54px;
+      margin: 12px auto;
       border-radius: 12px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2rem;
+      font-size: 1.9rem;
+    }
+
+    .pack-price-wrap {
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .pack-old-price {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
     }
 
     .pack-price {
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--accent);
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    /* PROMO BANNER (usa freefire2.jpg y freefire3.jpg) */
+    /* PROMO BANNER */
     .promo-showcase {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -498,13 +595,20 @@
     }
 
     .cart-item-info {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .cart-item-tag {
+      font-size: 0.68rem;
+      color: #fca5a5;
       font-weight: 600;
     }
 
     .cart-item-price {
       font-size: 0.8rem;
       color: var(--accent);
+      font-weight: 700;
     }
 
     .qty-controls {
@@ -549,7 +653,7 @@
       color: var(--accent);
     }
 
-    /* PAYPAL BUTTON (Sin redirección por el momento) */
+    /* PAYPAL BUTTON */
     .btn-paypal {
       width: 100%;
       background: var(--paypal-gold);
@@ -678,21 +782,30 @@
   <!-- NAVBAR -->
   <header>
     <div class="nav-container">
-      <a href="#" class="brand">FIRE<span>STORE</span></a>
-      <div class="nav-badge">
-        <span class="dot-live"></span> Entrega automática 24/7
+      <a href="#" class="brand">KRONO<span>STORE</span></a>
+      <div class="nav-right">
+        <span class="xmas-pill">🎄 Oferta Navideña Limitada</span>
+        <div class="nav-badge">
+          <span class="dot-live"></span> Entrega automática 24/7
+        </div>
       </div>
     </div>
   </header>
+
+  <!-- CINTA DE OFERTA NAVIDEÑA -->
+  <div class="xmas-banner">
+    🎄 <strong>Oferta Navideña Limitada:</strong> Desde 500 diamantes en adelante recibes el <strong>DOBLE de diamantes</strong> y el pack de 5,600 a solo <strong>$25.00 USD</strong>.
+  </div>
 
   <!-- HERO BANNER -->
   <section class="hero">
     <div class="hero-content">
       <img src="./freefire.jpg" alt="Free Fire Portada" class="game-cover" />
       <div class="hero-info">
-        <div class="breadcrumb">Inicio &rsaquo; Juegos &rsaquo; Free Fire</div>
+        <div class="breadcrumb">Krono Store &rsaquo; Juegos &rsaquo; Free Fire</div>
         <h1>Free Fire — Recarga Directa</h1>
         <div class="tags">
+          <span class="tag xmas-tag">🎄 Oferta Navideña Limitada</span>
           <span class="tag">⚡ Acreditación al instante</span>
           <span class="tag">🌎 Región Global / LATAM</span>
           <span class="tag">🔒 Solo necesitas tu ID</span>
@@ -709,8 +822,10 @@
       <!-- PASO 1: ID DE JUGADOR -->
       <section class="step-card">
         <div class="step-header">
-          <span class="step-num">1</span>
-          <h2>Tu ID de Jugador</h2>
+          <div class="step-title-wrap">
+            <span class="step-num">1</span>
+            <h2>Tu ID de Jugador</h2>
+          </div>
         </div>
         <div class="input-group">
           <label for="playerId">Ingresa tu ID de Free Fire</label>
@@ -725,8 +840,11 @@
       <!-- PASO 2: ELEGIR PACK -->
       <section class="step-card">
         <div class="step-header">
-          <span class="step-num">2</span>
-          <h2>Elegí tu Pack</h2>
+          <div class="step-title-wrap">
+            <span class="step-num">2</span>
+            <h2>Elegí tu Pack</h2>
+          </div>
+          <span class="xmas-mini-note">🎄 500+ Diamantes al DOBLE</span>
         </div>
 
         <div class="tabs">
@@ -742,15 +860,15 @@
         <div class="promo-box">
           <img src="./freefire2.jpg" alt="Evento Especial Free Fire" />
           <div class="promo-text">
-            <span>Evento Activo</span>
-            <h3>Recarga acumulada con bonus</h3>
+            <span>Oferta Navideña Limitada</span>
+            <h3>Doble diamantes desde 500+</h3>
           </div>
         </div>
         <div class="promo-box">
           <img src="./freefire3.jpg" alt="Escuadra Free Fire" />
           <div class="promo-text">
-            <span>Pase Booyah</span>
-            <h3>Desbloquea recompensas exclusivas</h3>
+            <span>Especial Navidad</span>
+            <h3>5,600 x2 a solo $25.00 USD</h3>
           </div>
         </div>
       </section>
@@ -761,7 +879,7 @@
       <div class="summary-game">
         <img src="./freefire.jpg" alt="Free Fire Icon" />
         <div>
-          <h3>Free Fire</h3>
+          <h3>Krono Store · Free Fire</h3>
           <p>RESUMEN DEL PEDIDO</p>
         </div>
       </div>
@@ -804,17 +922,107 @@
   <script>
     const productos = {
       diamantes: [
-        { id: 'd100', nombre: '100 + 10 Diamantes', sub: 'Diamantes', precio: 1.20, icon: '💎', badge: '' },
-        { id: 'd310', nombre: '310 + 31 Diamantes', sub: 'Diamantes', precio: 3.50, icon: '💎', badge: '' },
-        { id: 'd520', nombre: '520 + 52 Diamantes', sub: 'Diamantes', precio: 5.80, icon: '💎', badge: 'Recomendado' },
-        { id: 'd1060', nombre: '1060 + 106 Diamantes', sub: 'Diamantes', precio: 11.50, icon: '💠', badge: '' },
-        { id: 'd2180', nombre: '2180 + 218 Diamantes', sub: 'Diamantes', precio: 22.90, icon: '💠', badge: 'Popular' },
-        { id: 'd5600', nombre: '5600 + 560 Diamantes', sub: 'Diamantes', precio: 54.00, icon: '👑', badge: 'Mejor Valor' }
+        {
+          id: 'd100',
+          nombre: '100 + 10 Diamantes',
+          sub: '110 Diamantes totales',
+          bonus: '',
+          precio: 1.20,
+          precioAnterior: null,
+          icon: '💎',
+          badge: '',
+          esNavidad: false
+        },
+        {
+          id: 'd310',
+          nombre: '310 + 31 Diamantes',
+          sub: '341 Diamantes totales',
+          bonus: '',
+          precio: 3.50,
+          precioAnterior: null,
+          icon: '💎',
+          badge: '',
+          esNavidad: false
+        },
+        {
+          id: 'd520',
+          nombre: '1,040 Diamantes',
+          sub: 'Base 520 + 520 Bonus Doble',
+          bonus: '🎄 DOBLE ACTIVO',
+          precio: 5.80,
+          precioAnterior: null,
+          icon: '🎄',
+          badge: 'Oferta Navideña Limitada',
+          esNavidad: true
+        },
+        {
+          id: 'd1060',
+          nombre: '2,120 Diamantes',
+          sub: 'Base 1,060 + 1,060 Bonus Doble',
+          bonus: '🎄 DOBLE ACTIVO',
+          precio: 11.50,
+          precioAnterior: null,
+          icon: '❄️',
+          badge: 'Oferta Navideña Limitada',
+          esNavidad: true
+        },
+        {
+          id: 'd2180',
+          nombre: '4,360 Diamantes',
+          sub: 'Base 2,180 + 2,180 Bonus Doble',
+          bonus: '🎄 DOBLE ACTIVO',
+          precio: 22.90,
+          precioAnterior: null,
+          icon: '🎁',
+          badge: 'Oferta Navideña Limitada',
+          esNavidad: true
+        },
+        {
+          id: 'd5600',
+          nombre: '11,200 Diamantes',
+          sub: 'Base 5,600 + 5,600 Bonus Doble',
+          bonus: '🎄 DOBLE + PRECIO NAVIDAD',
+          precio: 25.00,
+          precioAnterior: '$54.00 USD',
+          icon: '👑',
+          badge: 'Oferta Navideña Limitada',
+          esNavidad: true
+        }
       ],
       pases: [
-        { id: 'p_sem', nombre: 'Membresía Semanal', sub: '450 Diamantes totales', precio: 2.20, icon: '🎟️', badge: '' },
-        { id: 'p_men', nombre: 'Membresía Mensual', sub: '2600 Diamantes totales', precio: 10.90, icon: '🏆', badge: 'Recomendado' },
-        { id: 'p_boo', nombre: 'Tarjeta Pase Booyah', sub: 'Acceso Premium', precio: 4.50, icon: '🔥', badge: '' }
+        {
+          id: 'p_sem',
+          nombre: 'Membresía Semanal',
+          sub: '450 Diamantes totales',
+          bonus: '',
+          precio: 2.20,
+          precioAnterior: null,
+          icon: '🎟️',
+          badge: '',
+          esNavidad: false
+        },
+        {
+          id: 'p_men',
+          nombre: 'Membresía Mensual',
+          sub: '2,600 Diamantes totales',
+          bonus: '',
+          precio: 10.90,
+          precioAnterior: null,
+          icon: '🏆',
+          badge: 'Recomendado',
+          esNavidad: false
+        },
+        {
+          id: 'p_boo',
+          nombre: 'Tarjeta Pase Booyah',
+          sub: 'Acceso Premium',
+          bonus: '',
+          precio: 4.50,
+          precioAnterior: null,
+          icon: '🔥',
+          badge: '',
+          esNavidad: false
+        }
       ]
     };
 
@@ -827,16 +1035,25 @@
 
       container.innerHTML = lista.map(item => {
         const seleccionado = carrito[item.id] ? 'selected' : '';
-        const badgeHTML = item.badge ? `<span class="badge-top">${item.badge}</span>` : '';
+        const xmasClass = item.esNavidad ? 'xmas-pack' : '';
+        const badgeClass = item.esNavidad ? 'badge-top xmas-badge' : 'badge-top';
+        const badgeHTML = item.badge ? `<span class="${badgeClass}">${item.badge}</span>` : '';
+        const bonusHTML = item.bonus ? `<div class="pack-bonus">${item.bonus}</div>` : '';
+        const oldPriceHTML = item.precioAnterior ? `<span class="pack-old-price">${item.precioAnterior}</span>` : '';
+
         return `
-          <div class="pack-card ${seleccionado}" onclick="agregarAlCarrito('${item.id}')">
+          <div class="pack-card ${xmasClass} ${seleccionado}" onclick="agregarAlCarrito('${item.id}')">
             ${badgeHTML}
             <div>
               <div class="pack-amount">${item.nombre}</div>
               <div class="pack-sub">${item.sub}</div>
+              ${bonusHTML}
             </div>
             <div class="pack-icon">${item.icon}</div>
-            <div class="pack-price">$${item.precio.toFixed(2)} USD</div>
+            <div class="pack-price-wrap">
+              ${oldPriceHTML}
+              <div class="pack-price">$${item.precio.toFixed(2)} USD</div>
+            </div>
           </div>
         `;
       }).join('');
@@ -889,10 +1106,12 @@
       container.innerHTML = items.map(item => {
         const subtotal = item.precio * item.cantidad;
         total += subtotal;
+        const xmasTag = item.esNavidad ? `<div class="cart-item-tag">🎄 Oferta Navideña Limitada</div>` : '';
         return `
           <div class="cart-item">
             <div>
               <div class="cart-item-info">${item.nombre}</div>
+              ${xmasTag}
               <div class="cart-item-price">$${subtotal.toFixed(2)} USD</div>
             </div>
             <div class="qty-controls">
@@ -916,7 +1135,7 @@
         return;
       }
       status.style.color = 'var(--success)';
-      status.textContent = `✓ ID ${idVal} listo para recibir la recarga.`;
+      status.textContent = `✓ ID ${idVal} listo para recibir la recarga en Krono Store.`;
     }
 
     function mostrarToast(mensaje) {
@@ -941,11 +1160,9 @@
         return;
       }
 
-      // Botón en modo vista previa (no redirige todavía)
-      mostrarToast(`PayPal listo para el ID ${idVal}. (Redirección aún desactivada)`);
+      mostrarToast(`Krono Store · PayPal listo para el ID ${idVal}. (Redirección aún desactivada)`);
     }
 
-    // Inicializar tienda
     renderPacks();
   </script>
 </body>
